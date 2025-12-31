@@ -1,0 +1,147 @@
+:root {
+    --bg: #ffffff;
+    --text: #1a1a1a;
+    --sec-bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --nav-bg: rgba(255, 255, 255, 0.9);
+    --primary: #198754;
+}
+
+body.dark-theme {
+    --bg: #0f172a;
+    --text: #f1f5f9;
+    --sec-bg: #0b1120;
+    --card-bg: #1e293b;
+    --nav-bg: rgba(15, 23, 42, 0.9);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: 0.3s;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+.section-padding { padding: 100px 0; }
+.bg-section { background-color: var(--sec-bg); }
+.bg-success-light { background-color: rgba(25, 135, 84, 0.1) !important; }
+
+/* Navigation */
+.custom-nav { background-color: var(--nav-bg); backdrop-filter: blur(10px); }
+.nav-link { color: var(--text) !important; }
+.nav-link:hover, .nav-socials a:hover { color: var(--primary) !important; }
+
+/* Hero */
+.hero-wrap { min-height: 85vh; background: radial-gradient(circle at top right, rgba(25, 135, 84, 0.15), transparent 45%); }
+.underline { border-bottom: 6px solid var(--primary); }
+
+/* About Box */
+.about-icon-box { width: 200px; height: 200px; border: 4px solid var(--primary); outline: 2px dashed var(--primary); outline-offset: 10px; }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 40px; border-left: 2px solid var(--primary); }
+.timeline-item { position: relative; margin-bottom: 30px; }
+.timeline-dot { position: absolute; left: -51px; top: 10px; height: 20px; width: 20px; background: var(--primary); border-radius: 50%; border: 4px solid var(--bg); }
+.timeline-content { background-color: var(--card-bg); color: var(--text); }
+
+/* Components */
+.skill-box, .project-card { background-color: var(--card-bg); transition: 0.3s; border: 1px solid rgba(0,0,0,0.05); }
+.skill-box:hover, .project-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important; }
+
+/* Back to Top */
+#backToTop { position: fixed; bottom: 30px; right: 30px; display: none; z-index: 1000; height: 50px; width: 50px; }
+
+/* Theme Switcher */
+.theme-switch-wrapper { display: flex; align-items: center; }
+.theme-switch { display: inline-block; height: 24px; position: relative; width: 45px; }
+.theme-switch input { display: none; }
+.slider { background-color: #ccc; cursor: pointer; position: absolute; top: 0; left: 0; right: 0; bottom: 0; transition: .4s; border-radius: 34px; }
+.slider:before { background-color: #fff; bottom: 3px; content: ""; height: 18px; left: 4px; position: absolute; transition: .4s; width: 18px; border-radius: 50%; z-index: 2; }
+input:checked + .slider { background-color: var(--primary); }
+input:checked + .slider:before { transform: translateX(19px); }
+.slider i { position: absolute; top: 5px; font-size: 11px; color: #fff; }
+.fa-sun { left: 6px; } .fa-moon { right: 7px; }
+
+/* Skill Tags & Category Cards */
+.skill-category-card {
+    background-color: var(--card-bg);
+    transition: transform 0.3s ease;
+}
+
+.skill-category-card:hover {
+    transform: translateY(-5px);
+}
+
+.skill-tag {
+    background-color: var(--sec-bg);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    border: 1px solid rgba(0,0,0,0.05);
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.dark-theme .skill-tag {
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.skill-tag:hover {
+    background-color: var(--primary);
+    color: #fff !important;
+    border-color: var(--primary);
+}
+
+.border-success { border-color: #198754 !important; }
+.border-info { border-color: #0dcaf0 !important; }
+.border-warning { border-color: #ffc107 !important; }
+
+.about-container {
+  display: flex;         /* This aligns items horizontally */
+  align-items: center;   /* This centers the image and text vertically */
+  gap: 30px;            /* This adds space between the image and text */
+  margin: 20px 0;
+}
+
+.about-image {
+  width: 250px;          /* Adjust the size of your photo */
+  height: auto;
+  border-radius: 8px;    /* Optional: rounds the corners */
+}
+
+.about-text {
+  flex: 1;               /* This makes the text take up the remaining space */
+}
+
+/* Responsive design: stacks the image on top for mobile phones */
+@media (max-width: 600px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Project Cards */
+.project-card {
+    transition: all 0.4s ease;
+    border: 1px solid rgba(0,0,0,0.05) !important;
+}
+
+.dark-theme .project-card {
+    background-color: var(--card-bg) !important;
+    border: 1px solid rgba(255,255,255,0.05) !important;
+}
+
+.dark-theme .project-card.bg-success {
+    background-color: var(--primary) !important; /* Keep the green accent in dark mode */
+}
+
+.x-small { font-size: 0.75rem; }
+
+.border-dashed {
+    border: 2px dashed rgba(25, 135, 84, 0.2) !important;
+}
